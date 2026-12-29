@@ -37,7 +37,7 @@ Zum Herunterladen die Datei öffnen und auf das Download-Symbol klicken.
 | `downloads/` | fertige Garmin-Dateien, werden automatisch gebaut |
 | `garmin/` | Quellcode für Fenix 7S und Fenix 8 (Monkey C) |
 | `amazfit-gtr3/` | Quellcode für die GTR 3 (Zepp OS 1.0) |
-| `bilder/` | Vorschaubilder und QR-Code |
+| `bilder/` | QR-Code für die GTR 3 |
 | `lcars.zpk`, `index.html` | Paket und Installationsseite für die GTR 3. Nicht verschieben, der QR-Code verweist auf `lcars.zpk`. |
 
 Jede Änderung in `garmin/` baut die Garmin-Dateien neu. Das GTR-3-Paket wird mit `zeus build` von Hand gebaut.
