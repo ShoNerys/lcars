@@ -44,7 +44,7 @@ Jede Änderung in `garmin/` baut die Garmin-Dateien neu. Das GTR-3-Paket wird mi
 
 ## Stand
 
-Mit den Werkzeugen der Hersteller gebaut. Fenix 7S, Fenix 8 AMOLED 47/51 mm und Fenix 8 Solar 47 mm liefen in Garmins Simulator. Auf echten Uhren noch nicht bestätigt.
+Auf echten Uhren getestet und funktionsfähig (29.12.2026): Amazfit GTR 3, Garmin Fenix 7S und Garmin Fenix 8.
 
 ## Hinweise
 
