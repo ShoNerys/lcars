@@ -1,7 +1,9 @@
-# Zifferblatt im LCARS-Stil für Garmin Fenix 8 (Connect IQ, Monkey C)
+# Zifferblatt im LCARS-Stil für Garmin Fenix 8 und Fenix 7S (Connect IQ, Monkey C)
 
 | Uhr | Gerätekennung |
 |---|---|
+| Fenix 7S | fenix7s |
+| Fenix 7S Pro | fenix7spro |
 | Fenix 8 AMOLED 43 mm | fenix843mm |
 | Fenix 8 AMOLED 47 / 51 mm | fenix847mm |
 | Fenix 8 Solar 47 mm | fenix8solar47mm |
