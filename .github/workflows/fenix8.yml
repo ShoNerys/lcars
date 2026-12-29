@@ -53,4 +53,28 @@ jobs:
         if: always()
         with:
           name: LCARS-Fenix8
-          path: out/*
+          path: |
+            out/*.prg
+            out/*.png
+            out/*.txt
+  ablegen:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: LCARS-Fenix8
+          path: /tmp/out
+      - name: Ergebnisse in den Branch fenix8-build legen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan fenix8-build
+          git rm -rfq .
+          cp /tmp/out/*.prg /tmp/out/*.png /tmp/out/*.txt . || true
+          git add -A
+          git commit -qm "Build aus $GITHUB_SHA"
+          git push -f origin fenix8-build
