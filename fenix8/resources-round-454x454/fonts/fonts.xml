@@ -1,0 +1,7 @@
+<fonts>
+    <font id="Time" filename="time.fnt" antialias="true" />
+    <font id="Aod" filename="aod.fnt" antialias="true" />
+    <font id="Num" filename="num.fnt" antialias="true" />
+    <font id="Week" filename="week.fnt" antialias="true" />
+    <font id="Text" filename="text.fnt" antialias="true" />
+</fonts>
