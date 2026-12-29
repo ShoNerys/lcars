@@ -2,12 +2,6 @@
 
 Private Fan-Zifferblätter für Amazfit- und Garmin-Uhren. Sie zeigen Uhrzeit, Wochentag, Datum, Akku, Schritte, Puls und Wetter.
 
-| Amazfit GTR 3 | Garmin Fenix |
-|---|---|
-| ![Vorschau GTR 3](bilder/amazfit-gtr3.png) | ![Vorschau Fenix](bilder/garmin.png) |
-
-Die Bilder sind Simulationen mit Beispielwerten.
-
 ## Download
 
 | Uhr | Datei |
