@@ -1,8 +1,8 @@
-name: Fenix 8 bauen
+name: Garmin bauen
 on:
   push:
     branches: [main]
-    paths: ['fenix8/**', '.github/workflows/fenix8.yml']
+    paths: ['garmin/**', '.github/workflows/garmin.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
           ls -la /out
           exit $rc
           S
-          docker run --rm -v "$PWD/fenix8:/app:ro" -v "$PWD/out:/out" -v "$PWD/build.sh:/build.sh:ro" -w /app --entrypoint /bin/bash ghcr.io/matco/connectiq-tester:latest /build.sh
+          docker run --rm -v "$PWD/garmin:/app:ro" -v "$PWD/out:/out" -v "$PWD/build.sh:/build.sh:ro" -w /app --entrypoint /bin/bash ghcr.io/matco/connectiq-tester:latest /build.sh
       - name: Im Garmin-Simulator anzeigen
         continue-on-error: true
         run: |
@@ -52,29 +52,32 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: LCARS-Fenix8
+          name: LCARS-Garmin
           path: |
             out/*.prg
             out/*.png
             out/*.txt
   ablegen:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          name: LCARS-Fenix8
+          name: LCARS-Garmin
           path: /tmp/out
-      - name: Ergebnisse in den Branch fenix8-build legen
+      - name: Fertige Dateien nach downloads legen
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan fenix8-build
-          git rm -rfq .
-          cp /tmp/out/*.prg /tmp/out/*.png /tmp/out/*.txt . || true
-          git add -A
-          git commit -qm "Build aus $GITHUB_SHA"
-          git push -f origin fenix8-build
+          cp /tmp/out/*.prg downloads/
+          git add downloads
+          git diff --cached --quiet && exit 0
+          git commit -qm "Garmin-Dateien neu gebaut"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
